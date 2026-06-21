@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- Global Error Diagnostic Script -->
+    <script>
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            var errorMsg = "애플리케이션 실행 오류가 발생했습니다.\n\n" +
+                           "오류 메시지: " + msg + "\n" +
+                           "파일 위치: " + url + "\n" +
+                           "줄 번호: " + lineNo + ", 열 번호: " + columnNo + "\n";
+            if (error && error.stack) {
+                errorMsg += "상세 스택: " + error.stack;
+            }
+            alert(errorMsg);
+            return false;
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            alert("비동기 처리 오류(Promise Rejection)가 발생했습니다.\n\n사유: " + event.reason);
+        });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="삼국시대 토기부터 고려청자, 조선백자까지 아우르는 한국 도자기 역사 전시 통합 예약 플랫폼 '천년의 빚음'입니다. 시대별 명작 아카이브를 살펴보고 편리하게 관람 예약을 진행하세요.">
+    <title>천년의 빚음 | 한국 도자기 역사 전시 통합 예약 플랫폼</title>
+    <!-- Google Fonts for premium Korean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="logo" id="logo-title">
+                <a href="#hero-section">
+                    <span class="logo-korean">천년의 빚음</span>
+                    <span class="logo-english">Thousand Years of Clay</span>
+                </a>
+            </h1>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#archive-section" id="nav-archive">역사 아카이브</a></li>
+                    <li><a href="#booking-section" id="nav-booking" class="highlight-nav">전시 예약하기</a></li>
+                    <li><a href="#my-reservations-section" id="nav-my-bookings">나의 예약 관리</a></li>
+                </ul>
+            </nav>
+            <div class="user-status-area" id="header-user-area">
+                <button id="btn-header-login" class="btn-secondary">로그인</button>
+                <div id="user-info-display" class="hidden">
+                    <span id="display-user-name">학번 님</span>
+                    <button id="btn-header-logout" class="btn-text">로그아웃</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero-section" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="hero-subtitle">삼국 토기부터 고려청자, 조선백자까지</p>
+                <h2 class="hero-title">흙과 불, 그리고 시간의 미학</h2>
+                <p class="hero-description">천년이 넘는 시간 동안 빚어낸 한국 전통 도자기의 숨결을 마주해 보세요.</p>
+                <div class="hero-actions">
+                    <a href="#archive-section" class="btn-primary-outline">역사 보기</a>
+                    <a href="#booking-section" class="btn-primary">전시 예약하기</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>아래로 스크롤</span>
+                <div class="arrow-down"></div>
+            </div>
+        </section>
+
+        <!-- Archive Section (Module 1) -->
+        <section id="archive-section" class="archive-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">ARCHIVE</span>
+                    <h2 class="section-title">도자기 역사 아카이브</h2>
+                    <p class="section-subtitle">한반도의 역사적 맥락과 도자기 예술의 미학적 흐름</p>
+                </div>
+
+                <!-- Timeline / Era Tabs Filter -->
+                <div class="era-tab-container">
+                    <button class="era-tab active" id="tab-three-kingdoms" data-era="three-kingdoms">
+                        <span class="era-name">삼국시대</span>
+                        <span class="era-pottery-type">토기 (土器)</span>
+                    </button>
+                    <button class="era-tab" id="tab-goryeo" data-era="goryeo">
+                        <span class="era-name">고려시대</span>
+                        <span class="era-pottery-type">청자 (靑瓷)</span>
+                    </button>
+                    <button class="era-tab" id="tab-joseon" data-era="joseon">
+                        <span class="era-name">조선시대</span>
+                        <span class="era-pottery-type">백자 (白瓷)</span>
+                    </button>
+                </div>
+
+                <!-- Timeline Visual Progress -->
+                <div class="timeline-progress-bar">
+                    <div class="progress-line"></div>
+                    <div class="timeline-nodes">
+                        <div class="node active" data-node="three-kingdoms" title="삼국시대 (기원전 57년 ~ 676년)">BC 57</div>
+                        <div class="node" data-node="goryeo" title="고려시대 (918년 ~ 1392년)">AD 918</div>
+                        <div class="node" data-node="joseon" title="조선시대 (1392년 ~ 1910년)">AD 1392</div>
+                    </div>
+                </div>
+
+                <!-- Archive Content display (Dynamically changed via JS) -->
+                <div class="archive-content-wrapper" id="archive-content-container">
+                    <!-- Loaded dynamically via app.js -->
+                    <div class="era-display-card fade-in" id="era-card-display">
+                        <!-- Default Initial Content placeholder that app.js will render -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section Trigger / Quick Start (Module 2) -->
+        <section id="booking-section" class="booking-section">
+            <div class="section-container">
+                <div class="booking-promo-card">
+                    <div class="promo-text-side">
+                        <span class="section-tag">RESERVATION</span>
+                        <h2 class="promo-title">한국 전통의 흔적을 담다</h2>
+                        <p class="promo-description">
+                            각 회차별 한정된 인원으로 전문 해설사의 해설과 함께 역사 속 도자기의 미학을 깊이 있게 체험하세요. 지금 사전 예약을 통해 원하는 날짜와 전시를 선택하실 수 있습니다.
+                        </p>
+                        <ul class="promo-details-list">
+                            <li><strong>관람 시간:</strong> 오전 회차(10:00 - 13:00) | 오후 회차(14:00 - 17:00)</li>
+                            <li><strong>관람 인원:</strong> 쾌적한 관람을 위해 각 회차별 최대 20명 한정</li>
+                            <li><strong>해설 제공:</strong> 한국어 도슨트 정기 해설 매일 오전 11:00 / 오후 15:00 진행</li>
+                        </ul>
+                        <button id="btn-booking-start" class="btn-primary btn-large">지금 전시 예약하기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Reservations Section (Module 3) -->
+        <section id="my-reservations-section" class="my-reservations-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">MY RESERVATION</span>
+                    <h2 class="section-title">나의 예약 관리</h2>
+                    <p class="section-subtitle">실시간 전시 예약 현황을 확인하고 변경할 수 있습니다</p>
+                </div>
+
+                <!-- Authenticated state check -->
+                <div class="my-bookings-container">
+                    <!-- Login Banner (if not logged in) -->
+                    <div class="booking-login-required" id="bookings-login-prompt">
+                        <div class="prompt-icon">🔒</div>
+                        <h3>예약 내역을 확인하시려면 로그인이 필요합니다.</h3>
+                        <p>예약 시 등록했던 아이디(학번) 또는 연락처를 입력하여 간편하게 로그인해 보세요.</p>
+                        <button id="btn-prompt-login" class="btn-primary">로그인 페이지 열기</button>
+                    </div>
+
+                    <!-- Booking List Dashboard (if logged in) -->
+                    <div class="my-bookings-dashboard hidden" id="bookings-dashboard">
+                        <div class="dashboard-header">
+                            <div class="user-welcome">
+                                <span class="avatar">👤</span>
+                                <div>
+                                    <h3 id="dashboard-user-id">ID: 20210001</h3>
+                                    <p>반갑습니다. 천년의 빚음 회원님.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stats">
+                                <div class="stat-box">
+                                    <span class="stat-label">예약 총 건수</span>
+                                    <span class="stat-value" id="stat-total-count">0건</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Reservation List -->
+                        <div class="reservation-list" id="reservation-list-container">
+                            <!-- Populated dynamically via JS -->
+                            <div class="no-reservations" id="no-reservations-message">
+                                <p>등록된 예약 정보가 없습니다. 새로운 전시를 예약해 보세요!</p>
+                                <a href="#booking-section" class="btn-secondary-outline">전시 예약하기</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-logo">천년의 빚음</div>
+                <p class="footer-desc">삼국시대부터 조선시대를 관통하는 한국 도자기의 우수성을 널리 알리고 전하는 문화 유산 해설 플랫폼입니다.</p>
+                <p class="copyright">© 2026 천년의 빚음. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <h4>관람 안내</h4>
+                <ul>
+                    <li>개관 시간: 화요일 ~ 일요일 10:00 - 18:00 (월요일 휴관)</li>
+                    <li>관람 장소: 천년의 빚음 역사박물관 (서울시 종로구 전통대로 10)</li>
+                    <li>관람 문의: 02-1234-5678</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STEP-BY-STEP RESERVATION WIZARD MODAL (Module 2) -->
+    <div id="booking-modal" class="booking-modal-overlay hidden">
+        <div class="modal-card">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h3>전시회 회차 예약</h3>
+                <button class="btn-close-modal" id="btn-close-modal" aria-label="닫기">&times;</button>
+            </div>
+
+            <!-- Wizard Progress Steps Tracker -->
+            <div class="wizard-steps-tracker">
+                <div class="wizard-step-node active" data-step="1" id="wizard-node-1">
+                    <span class="step-num">1</span>
+                    <span class="step-txt">인증</span>
+                </div>
+                <div class="wizard-step-line" id="wizard-line-1"></div>
+                <div class="wizard-step-node" data-step="2" id="wizard-node-2">
+                    <span class="step-num">2</span>
+                    <span class="step-txt">전시</span>
+                </div>
+                <div class="wizard-step-line" id="wizard-line-2"></div>
+                <div class="wizard-step-node" data-step="3" id="wizard-node-3">
+                    <span class="step-num">3</span>
+                    <span class="step-txt">일정</span>
+                </div>
+                <div class="wizard-step-line" id="wizard-line-3"></div>
+                <div class="wizard-step-node" data-step="4" id="wizard-node-4">
+                    <span class="step-num">4</span>
+                    <span class="step-txt">인원</span>
+                </div>
+                <div class="wizard-step-line" id="wizard-line-4"></div>
+                <div class="wizard-step-node" data-step="5" id="wizard-node-5">
+                    <span class="step-num">5</span>
+                    <span class="step-txt">확정</span>
+                </div>
+            </div>
+
+            <!-- Modal Content / Step Containers -->
+            <div class="modal-body">
+                
+                <!-- STEP 1: LOGIN/AUTHENTICATION -->
+                <div class="wizard-step-content" id="step-content-1">
+                    <div class="step-intro">
+                        <h4>관람인 인증 단계</h4>
+                        <p>예약자 식별 및 예약 내역 관리를 위해 학생 정보(학번) 또는 연락처를 입력해 주세요.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-auth-method">인증 수단 선택</label>
+                        <select id="input-auth-method" class="form-control">
+                            <option value="student-id">학번 (대학교 전공생/학생 할인)</option>
+                            <option value="phone">일반 연락처 (휴대폰 번호)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="group-student-id">
+                        <label for="input-student-id">학번 입력</label>
+                        <input type="text" id="input-student-id" placeholder="예: 202112345" class="form-control">
+                        <span class="form-help">학생 관람권 할인 혜택이 자동 검토됩니다.</span>
+                    </div>
+                    <div class="form-group hidden" id="group-phone">
+                        <label for="input-phone">연락처 입력</label>
+                        <input type="tel" id="input-phone" placeholder="예: 010-1234-5678" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-auth-name">관람자 성명</label>
+                        <input type="text" id="input-auth-name" placeholder="이름을 입력하세요" class="form-control">
+                    </div>
+                    <div class="auth-message-box info">
+                        💡 처음이신가요? 입력하신 정보는 본 브라우저(나의 예약 관리)의 보안 영역에만 안전하게 저장됩니다.
+                    </div>
+                </div>
+
+                <!-- STEP 2: EXHIBITION SELECTION -->
+                <div class="wizard-step-content hidden" id="step-content-2">
+                    <div class="step-intro">
+                        <h4>관람할 전시회 선택</h4>
+                        <p>예약하실 역사적 테마 전시를 하나 선택해 주세요.</p>
+                    </div>
+                    <div class="exhibition-select-grid">
+                        <div class="exhibition-select-card" data-exhibit="three-kingdoms">
+                            <div class="card-chk">✓</div>
+                            <div class="card-content">
+                                <span class="badge gray">삼국시대</span>
+                                <h4>흙에 새긴 원초적 아름다움: 토기</h4>
+                                <p>삼국시대 각국(고구려, 백제, 신라, 가야)의 독특한 문화적 개성이 묻어나는 투박하지만 세련된 전통 토기 전시.</p>
+                            </div>
+                        </div>
+                        <div class="exhibition-select-card" data-exhibit="goryeo">
+                            <div class="card-chk">✓</div>
+                            <div class="card-content">
+                                <span class="badge jade">고려시대</span>
+                                <h4>푸른 하늘을 담은 비취색의 미학: 청자</h4>
+                                <p>신비로운 비색과 섬세한 상감 기법으로 세계적 가치를 인정받은 고려청자와 고려 지식인들의 차 문화 전시.</p>
+                            </div>
+                        </div>
+                        <div class="exhibition-select-card" data-exhibit="joseon">
+                            <div class="card-chk">✓</div>
+                            <div class="card-content">
+                                <span class="badge white">조선시대</span>
+                                <h4>선비의 지조와 맑고 순수한 여백: 백자</h4>
+                                <p>조선 왕실의 품격과 선비들의 절제미를 담은 순백의 매력, 달항아리 등 맑고 단아한 백자 컬렉션 전시.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: DATE & SESSION SELECTION -->
+                <div class="wizard-step-content hidden" id="step-content-3">
+                    <div class="step-intro">
+                        <h4>날짜 및 회차 선택</h4>
+                        <p>예약하실 날짜와 관람하실 회차를 선택해 주세요. 매주 월요일은 휴관입니다.</p>
+                    </div>
+                    <div class="date-time-flex-container">
+                        <!-- Custom Interactive Calendar -->
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <button id="calendar-prev-month" class="btn-cal">&lt;</button>
+                                <span id="calendar-current-month-year">2026년 6월</span>
+                                <button id="calendar-next-month" class="btn-cal">&gt;</button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+                            </div>
+                            <div class="calendar-days" id="calendar-days-grid">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Session Time Slots -->
+                        <div class="session-selector-panel">
+                            <h4>선택일 회차 상태</h4>
+                            <p class="selected-date-indicator">선택된 날짜: <span id="label-selected-date">날짜를 선택하세요</span></p>
+                            
+                            <div class="time-slot-cards">
+                                <div class="time-slot-card" data-slot="morning">
+                                    <div class="slot-info">
+                                        <span class="slot-title">🌅 오전 회차</span>
+                                        <span class="slot-time">10:00 ~ 13:00</span>
+                                    </div>
+                                    <div class="slot-capacity">
+                                        <span class="capacity-bar"><span class="bar-fill" id="morning-bar" style="width: 0%;"></span></span>
+                                        <span class="capacity-text" id="morning-capacity-label">예약 가능 20석</span>
+                                    </div>
+                                </div>
+                                <div class="time-slot-card" data-slot="afternoon">
+                                    <div class="slot-info">
+                                        <span class="slot-title">🌇 오후 회차</span>
+                                        <span class="slot-time">14:00 ~ 17:00</span>
+                                    </div>
+                                    <div class="slot-capacity">
+                                        <span class="capacity-bar"><span class="bar-fill" id="afternoon-bar" style="width: 0%;"></span></span>
+                                        <span class="capacity-text" id="afternoon-capacity-label">예약 가능 20석</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: TICKETS & PERSONNEL SELECTION -->
+                <div class="wizard-step-content hidden" id="step-content-4">
+                    <div class="step-intro">
+                        <h4>관람인원 및 우대 할인 설정</h4>
+                        <p>관람하실 전체 인원을 설정해 주시기 바랍니다. (1회 최대 5인까지 예약 가능)</p>
+                    </div>
+
+                    <div class="ticket-type-selectors">
+                        <!-- Ticket Type 1: General -->
+                        <div class="ticket-row" data-ticket="general">
+                            <div class="ticket-name">
+                                <strong>일반 관람권</strong>
+                                <span class="ticket-price">10,000원</span>
+                            </div>
+                            <div class="quantity-controller">
+                                <button class="btn-qty-minus">-</button>
+                                <span class="qty-val" id="qty-general">1</span>
+                                <button class="btn-qty-plus">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Type 2: Youth/Student -->
+                        <div class="ticket-row" data-ticket="student">
+                            <div class="ticket-name">
+                                <strong>대학생/청소년 할인권</strong>
+                                <span class="ticket-price">5,000원 (50% 할인)</span>
+                                <span class="badge-discount" id="badge-student-auto">학번인증시 자동적용</span>
+                            </div>
+                            <div class="quantity-controller">
+                                <button class="btn-qty-minus">-</button>
+                                <span class="qty-val" id="qty-student">0</span>
+                                <button class="btn-qty-plus">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Type 3: Special/Seniors -->
+                        <div class="ticket-row" data-ticket="senior">
+                            <div class="ticket-name">
+                                <strong>경로/국가유공자 우대권</strong>
+                                <span class="ticket-price">무료</span>
+                                <span class="ticket-note">증빙서류 지참 필수</span>
+                            </div>
+                            <div class="quantity-controller">
+                                <button class="btn-qty-minus">-</button>
+                                <span class="qty-val" id="qty-senior">0</span>
+                                <button class="btn-qty-plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price-summary-card">
+                        <div class="summary-line">
+                            <span>총 관람 인원:</span>
+                            <span id="label-total-people">1명</span>
+                        </div>
+                        <div class="summary-line highlight-price">
+                            <span>최종 관람 금액:</span>
+                            <span id="label-total-price">10,000원</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: BOOKING CONFIRMATION -->
+                <div class="wizard-step-content hidden" id="step-content-5">
+                    <div class="step-intro">
+                        <h4>예약 정보 최종 검토</h4>
+                        <p>선택하신 전시 예약 내용을 확인하시고 확정 버튼을 눌러주세요.</p>
+                    </div>
+
+                    <div class="confirm-summary-sheet">
+                        <div class="confirm-row">
+                            <span class="label">예약 전시</span>
+                            <span class="value" id="confirm-val-exhibition">조선시대 - 백자</span>
+                        </div>
+                        <div class="confirm-row">
+                            <span class="label">관람 일자</span>
+                            <span class="value" id="confirm-val-date">2026년 6월 20일</span>
+                        </div>
+                        <div class="confirm-row">
+                            <span class="label">관람 회차</span>
+                            <span class="value" id="confirm-val-session">오후 회차 (14:00 ~ 17:00)</span>
+                        </div>
+                        <div class="confirm-row">
+                            <span class="label">예약자 정보</span>
+                            <span class="value" id="confirm-val-user">홍길동 (학번: 202112345)</span>
+                        </div>
+                        <div class="confirm-row">
+                            <span class="label">관람 인원</span>
+                            <span class="value" id="confirm-val-people">일반 1명 / 학생 0명 / 경로 0명 (총 1명)</span>
+                        </div>
+                        <div class="confirm-row total-row">
+                            <span class="label">최종 결제 금액</span>
+                            <span class="value" id="confirm-val-price">10,000원</span>
+                        </div>
+                    </div>
+
+                    <div class="auth-message-box warning">
+                        ⚠️ 예약 확정 후 날짜 및 시간대 변경은 불가능하며, 취소 후 재예약만 가능합니다.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Controls -->
+            <div class="modal-footer">
+                <button id="btn-wizard-prev" class="btn-secondary-outline hidden">이전 단계</button>
+                <button id="btn-wizard-next" class="btn-primary">다음 단계</button>
+                <button id="btn-wizard-confirm" class="btn-primary hidden">예약 확정하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-message" class="toast-container hidden">
+        <span id="toast-text">알림 메시지</span>
+    </div>
+
+    <!-- Injecting JS logic -->
+    <script src="app.js"></script>
+</body>
+</html>
